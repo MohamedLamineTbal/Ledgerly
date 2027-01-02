@@ -89,13 +89,13 @@ carries the full proposal, including what will change and its cost, and resumes 
 a whole. Rejecting leaves the database unchanged.
 
 **Rationale.** Partly recorded. The README states the rule ("State-changing operations are never executed immediately";
-"Rejecting an action leaves the database unchanged") but not why it was adopted. For batches, AGENTS.md records the
-reason for one transaction: "so a batch succeeds or fails as a whole".
+"Rejecting an action leaves the database unchanged") but not why it was adopted. For batches, the
+recorded reason for one transaction is "so a batch succeeds or fails as a whole".
 
 **Consequences.**
 
-- The approval step must not read the database, because LangGraph re-runs that node from the start when it resumes
-  (recorded in AGENTS.md). Pricing and validation happen in the step before it.
+- The approval step must not read the database, because LangGraph re-runs that node from the start when it resumes.
+  Pricing and validation happen in the step before it.
 - Since #8, the web app keeps waiting approvals and graph state in PostgreSQL, so they survive restarts and work across
   processes. A slip expires after 30 minutes, and execution re-checks purchase-order cost and restock quantity
   against what was approved, refusing if they moved. Finished runs' graph state is deleted.
